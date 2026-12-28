@@ -1,6 +1,14 @@
-// Réseau d'abord pour le code, cache en secours : l'appli s'ouvre aussi sans connexion (hors vidéos).
-const C='akj-1';
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('akj-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)))return;
- e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request)))});
+// Code : réseau d'abord, cache en secours. Images et polices : cache d'abord, rafraîchies en arrière-plan.
+// L'appli s'ouvre donc sans connexion (hors vidéos), même au dojo.
+// Adresse github.io partagée avec d'autres applis : ne toucher qu'aux caches « akj- ».
+const C='akj-2',IMG='akj-img-1';
+const APP=['./','data.js','fig.js','retour.js','app.js','manifest.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(APP.map(u=>c.add(new Request(u,{cache:'no-cache'})).catch(()=>{})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('akj-')&&x!==C&&x!==IMG).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+const put=(n,q,r)=>{if(r.ok||r.type==='opaque'){const k=r.clone();return caches.open(n).then(c=>c.put(q,k)).catch(()=>{})}};
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),own=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+ if(q.method!=='GET'||!(own||font))return;
+ if(font||/\.(webp|png)$/.test(u.pathname)){
+  const net=(own?fetch(q.url,{cache:'no-cache'}):fetch(q)).then(async r=>{await put(IMG,q,r);return r});
+  e.waitUntil(net.catch(()=>{}));e.respondWith(caches.match(q).then(m=>m||net));return}
+ e.respondWith(fetch(q.url,{cache:'no-cache'}).then(r=>{e.waitUntil(Promise.resolve(put(C,q,r)));return r}).catch(()=>caches.match(q,{ignoreSearch:true}).then(m=>m||(q.mode==='navigate'?caches.match('./'):Response.error()))))});

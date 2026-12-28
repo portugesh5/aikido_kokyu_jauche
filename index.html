@@ -3,7 +3,7 @@
 <title>Aïkido Kokyu Jauche</title>
 <meta name="claude:search" content="Appli mobile d'aïkido pour préparer un passage de grade. On découvre une technique au hasard avec sa vidéo, on dit si on l'a pratiquée, puis des cartes demandent si on s'en rappelle. Un verdict indique si on est prêt. Grands aplats rouges, silhouettes d'aïkidokas et trois thèmes. Aussi : flashcards aïkido, programme de kyu, carnet de dojo.">
 <meta name="robots" content="noindex"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#cd2a26">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#121014;--pan:#211d24;--pan2:#2e2932;--ink:#fff;--mut:#b9b1bd;--hot:#cd2a26;--on:#fff;--hott:#ff8078;--fx:#fac91e;--sky1:#cd2a26;--sky2:#cd2a26;--sun:#fac91e;--hill1:#0d1112;--hill2:#0d1112}
 :root[data-t=washi]{color-scheme:light;--bg:#fff;--pan:#f3f0f1;--pan2:#e5dfe1;--ink:#17131a;--mut:#645b66;--hott:#c20d2c;--hot:#e5193b;--fx:#e5193b;--sky1:#ffb0aa;--sky2:#ffb0aa;--sun:#e5193b;--hill1:#fff;--hill2:#fff}
@@ -64,7 +64,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;heigh
 </style>
 <dialog id="dlg" aria-label="Technique"><div class="in" id="dc"></div></dialog>
 <style>#ply{max-width:900px;background:#000;color:#fff}#ply .in{justify-content:center}#ply iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#1a1a1a}#ply .btn.g{background:#2b2b2b;color:#fff}#ply .x{background:#2b2b2b;margin-left:auto}</style>
-<dialog id="ply" aria-label="Vidéo"><div class="in"><button class="x" data-px aria-label="Fermer la vidéo">×</button><div id="pf"></div><a class="btn g" id="po" target="_blank" rel="noopener">Ouvrir dans YouTube</a></div></dialog>
+<dialog id="ply" aria-label="Vidéo"><div class="in"><button class="x" data-px aria-label="Fermer la vidéo">×</button><div id="pf"></div><div id="pe" role="status" hidden><p style="font-weight:900;font-size:18px;text-align:center;margin:20px 0"></p><a class="btn" id="pq" target="_blank" rel="noopener">Chercher une autre vidéo</a></div><a class="btn g" id="po" target="_blank" rel="noopener">Ouvrir dans YouTube</a></div></dialog>
 <nav aria-label="Navigation"><button data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M3 5c6 2 12 2 18 0M5 10h14M7 6v15M17 6v15"/></svg>Accueil</button><button data-tab="parcours"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Parcours</button><button data-tab="pret"><svg viewBox="0 0 24 24"><path d="M2 8h20v5H2zM10 7h4v7h-4zM10 14l-4 7M14 14l4 7"/></svg>Prêt ?</button><button data-tab="bible"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Bible</button></nav>
-<script src="data.js"></script><script src="fig.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="fig.js"></script><script src="retour.js"></script><script src="app.js"></script>
 </body></html>

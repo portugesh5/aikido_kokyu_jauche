@@ -12,7 +12,7 @@ await p.click('nav [data-tab=parcours]');await W(400);await p.click('[data-at="T
 const h=()=>p.textContent('#dc h2');await p.click('#dc [data-o]');await W(1300);ok(await p.isVisible('[data-bk]'),'bouton retour dans la fiche');
 await p.click('[data-bk]');ok(await h()==='Shomen Uchi','retour à la liste');await p.click('#dc [data-o]');await W(300);
 await p.click('#dc .btn[data-v]');await W(500);ok(await on('#ply')&&await p.isHidden('#pe'),'vidéo lue dans l’appli');await p.click('[data-px]');
-for(const[n,t]of[[100,'n’existe plus'],[150,'Ouvre-la dans YouTube']]){code=n;await p.click('#dc .btn[data-v]');await W(500);ok((await p.textContent('#pe')).includes(t)&&(await p.getAttribute('#pq','href')).includes('results?search_query=aikido'),'panne '+n);if(n===150)break;await p.click('[data-px]')}
+for(const[n,t]of[[100,'a disparu'],[150,'a disparu']]){code=n;await p.click('#dc .btn[data-v]');await W(500);ok((await p.textContent('#pe')).includes(t)&&(await p.getAttribute('#pq','href')).includes('results?search_query=aikido'),'panne '+n);if(n===150)break;await p.click('[data-px]')}
 await W(1300);const back=async()=>{await p.evaluate(()=>history.back());await W(1500)};
 await back();ok(!await on('#ply')&&await on('#dlg'),'précédent : ferme la vidéo');await back();ok(await h()==='Shomen Uchi','précédent : revient à la liste');
 await back();ok(!await on('#dlg')&&await tab()==='parcours','précédent : ferme la liste');await back();ok(await tab()==='accueil','précédent : revient à l’accueil');

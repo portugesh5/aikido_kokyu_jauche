@@ -16,6 +16,7 @@ for(const[n,t]of[[100,'a disparu'],[150,'a disparu']]){code=n;await p.click('#dc
 await W(1300);const back=async()=>{await p.evaluate(()=>history.back());await W(1500)};
 await back();ok(!await on('#ply')&&await on('#dlg'),'précédent : ferme la vidéo');await back();ok(await h()==='Shomen Uchi','précédent : revient à la liste');
 await back();ok(!await on('#dlg')&&await tab()==='parcours','précédent : ferme la liste');await back();ok(await tab()==='accueil','précédent : revient à l’accueil');
+await p.click('nav [data-tab=bible]');await p.fill('#q','chudan tsuki koshi');await p.click('#res .tx');await W(300);ok((await p.textContent('.lv')).includes('vol. 3')&&(await p.textContent('.rep')).includes('Iwama'),'pages des livres et repère Iwama');await p.click('[data-x]');ok((await p.textContent('#liv')).includes('Takemusu Aikido, vol. 5'),'bibliothèque');await p.click('nav [data-tab=accueil]');await W(300);
 await p.click('[data-deck=new]');await W(300);ok(await p.isHidden('[data-bk]'),'pas de retour liste dans une séance');await p.click('[data-x]');
 ok(await p.evaluate(()=>[...document.querySelectorAll('a[target=_blank]')].every(a=>a.id==='po'||a.id==='pq'||/^https:/.test(a.href))),'liens bien formés');
 await W(7500);await p.reload();await W(1000);srv.closeAllConnections?.();await new Promise(r=>srv.close(r));await p.reload();await W(600);

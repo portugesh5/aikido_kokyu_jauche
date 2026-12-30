@@ -3,6 +3,8 @@
 Site statique, sans étape de build, servi par GitHub Pages depuis `main`. Interface en français, tutoiement.
 
 - `data.js` : programme du club (`T`), hors mains nues (`E`), vidéos de Saito (`SX`, `ST`, `S`, `A`), points clés (`P`). Les `id` des techniques servent de clés à la progression enregistrée : ne jamais les renommer.
+- `livres.js` : références aux livres (volume et page imprimée) et repères « Style Iwama » reformulés. Ne jamais y mettre de texte copié, de scan ou de photo d'un livre.
+- `lecteur.js` + `lib/` (pdf.js 4.10.38, licence Apache 2.0) : lit les PDF que l'utilisateur choisit dans son téléphone (IndexedDB `akj-livres`, sur l'appareil seulement). Un livre est reconnu à son nombre de pages (`F`). Ne JAMAIS mettre un livre, une page ou un scan dans ce dépôt public ni dans l'artifact.
 - `fig.js` : illustrations des attaques et kanji. Une image = `img/at/<position>-<attaque>.webp`, à ajouter dans `PL`.
 - `app.js` : écrans, suivi, lecteur vidéo. Suivi dans localStorage `akj-v1` ; dans Claude, aussi dans la base de l'artifact.
 - `armes.js` (`D.W`) : programme d'armes, 9 séries, 70 fiches, sources en tête. `voie.js` (`D.R`) : principes (`g:'p'`) et réflexion (`g:'r'`), une idée par semaine dans l'ordre du tableau. `plus.js` : leurs écrans, « Je sors du cours », prochain palier, photos. Suivi dans des clés `x-a-<id>`, `x-r-<id>`, `x-q`, `x-wd` : ne jamais renommer un id.

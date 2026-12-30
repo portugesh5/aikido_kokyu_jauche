@@ -220,7 +220,7 @@ SX:{"Shomen Uchi|Ikkyo": "y7WN6NUn810", "Shomen Uchi|Sankyo": "m75lQ1oK0CU", "Yo
 ST:{"Koshi Nage": "vlO8QXI-e-k", "Soto Kaiten Nage": "V4c67YE4mk0", "Nikyo": "TjEam9WceMM", "Kote Gaeshi": "u-RsQgCjFTE", "Irimi Nage": "BpQ8KWABusk"},
 A:[["Aiki ken", [["7 ken suburi", "T2yyDBR6pEY"], ["Ki musubi no tachi", "98B6U7rKqaI"], ["5 kumitachi", "d6qG-sIHt54"], ["Kumitachi expliqués, puis kumijo", "Y4BG5lZ440o"], ["Ken tai jo", "kYohk1_Rz2c"]]], ["Aiki jo", [["20 jo suburi", "cKfBlvp4DSk"], ["13 jo kata", "lTLtEKOuzkM"], ["31 jo kata", "ESbKw5r1MJk"], ["31 kumijo", "0KkjwqWTamI"], ["Kumijo 1 à 5", "ei1tt7ij7js"], ["Kumijo 6 à 10", "RNbYeJMByOY"]]], ["Désarmements", [["12 jo dori", "euvC_cUP13c"], ["Jo dori et jo nage", "-f3lDyvKr48"]]]],
 P:{
-"Ikkyo": "Contrôle du coude et du poignet, en coupant vers le bas. Uke finit à plat ventre, bras au-dessus de la ligne d'épaule.",
+"Ikkyo": "Contrôle du coude et du poignet, en coupant vers le bas. Uke finit à plat ventre, épaule au sol.",
 "Nikyo": "Même entrée qu'ikkyo, puis torsion du poignet vers l'intérieur. Immobilisation finale à l'épaule.",
 "Sankyo": "Torsion en spirale de la main, qui monte jusqu'à l'épaule. Garde la pression pendant tout le changement de main.",
 "Yonkyo": "Saisie de l'avant-bras comme un sabre, avec appui de la base de l'index. Coupe vers le bas.",

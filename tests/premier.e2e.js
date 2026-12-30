@@ -6,7 +6,7 @@ const srv=http.createServer((q,r)=>{let f=q.url.split('?')[0];if(f==='/')f='/ind
 let code=0;// faux lecteur YouTube : envoie onError si code>0
 await c.route(/youtube-nocookie/,r=>r.fulfill({contentType:'text/html',body:`<script>onmessage=e=>${code}&&parent.postMessage(JSON.stringify({event:'onError',info:${code}}),'*')</script>`}));
 await c.route(/^https:\/\/(fonts|www\.youtube\.com)/,r=>r.abort());
-const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('http://localhost:8171/');await p.waitForTimeout(500);
+const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.setDefaultTimeout(6000);await p.goto('http://localhost:8171/');await p.waitForTimeout(500);
 const on=s=>p.evaluate(s=>document.querySelector(s).open,s),W=t=>p.waitForTimeout(t),tab=()=>p.evaluate(()=>document.querySelector('nav [aria-current]').dataset.tab);
 await p.click('nav [data-tab=parcours]');await W(400);await p.click('[data-at="T|Shomen Uchi"]');await W(300);
 const h=()=>p.textContent('#dc h2');await p.click('#dc [data-o]');await W(1300);ok(await p.isVisible('[data-bk]'),'bouton retour dans la fiche');
@@ -16,7 +16,7 @@ for(const[n,t]of[[100,'a disparu'],[150,'a disparu']]){code=n;await p.click('#dc
 await W(1300);const back=async()=>{await p.evaluate(()=>history.back());await W(1500)};
 await back();ok(!await on('#ply')&&await on('#dlg'),'précédent : ferme la vidéo');await back();ok(await h()==='Shomen Uchi','précédent : revient à la liste');
 await back();ok(!await on('#dlg')&&await tab()==='parcours','précédent : ferme la liste');await back();ok(await tab()==='accueil','précédent : revient à l’accueil');
-await p.click('[data-deck=new]');await W(300);ok(await p.isHidden('[data-bk]'),'pas de retour liste dans une séance');await p.click('[data-x]');
+await p.click('[data-deck=day]');await W(300);ok(await p.isHidden('[data-bk]'),'pas de retour liste dans une séance');await p.click('[data-x]');
 ok(await p.evaluate(()=>[...document.querySelectorAll('a[target=_blank]')].every(a=>a.id==='po'||a.id==='pq'||/^https:/.test(a.href))),'liens bien formés');
 await W(7500);await p.reload();await W(1000);srv.closeAllConnections?.();await new Promise(r=>srv.close(r));await p.reload();await W(600);
 ok((await p.textContent('#hT')).includes('kyu'),'hors ligne : l’appli s’ouvre');await p.click('nav [data-tab=parcours]');await W(500);

@@ -6,6 +6,8 @@ Site statique, sans étape de build, servi par GitHub Pages depuis `main`. Inter
 - `fig.js` : illustrations des attaques et kanji. Une image = `img/at/<position>-<attaque>.webp`, à ajouter dans `PL`.
 - `app.js` : écrans, suivi, lecteur vidéo. Suivi dans localStorage `akj-v1` ; dans Claude, aussi dans la base de l'artifact.
 - `armes.js` (`D.W`) : programme d'armes, 9 séries, 70 fiches, sources en tête. `voie.js` (`D.R`) : principes (`g:'p'`) et réflexion (`g:'r'`), une idée par semaine dans l'ordre du tableau. `plus.js` : leurs écrans, « Je sors du cours », prochain palier, photos. Suivi dans des clés `x-a-<id>`, `x-r-<id>`, `x-q`, `x-wd` : ne jamais renommer un id.
+- `jour.js` (`D.J`) : citations, faits et mots, un de chaque par jour sur l'accueil. Source lue obligatoire ; citation = vraie phrase de la source, traduite, attribuée à qui la rapporte. Gardées dans `x-j`.
+- Refresh armes : six formes par jour, `b` (palier) et `du` (échéance) dans `x-a-<id>`, compteur du jour dans `x-rf`. Accueil : mains nues et armes toujours à égalité.
 - Qualités d'une forme (`D.Q`) : technique, puissance, vitesse, combinaison, une par mokuroku. C'est la lecture du dojo, pas une source publiée : le dire.
 - Ajouter une idée : lire la source, la résumer avec nos mots, séparer « ce que dit la source » et « ce qui se discute », citer le lien. Rien d'affirmé sans source.
 - Livres : jamais de PDF, de page scannée ni de passage recopié dans le dépôt. L'utilisateur ajoute ses photos dans la fiche ; elles restent dans IndexedDB (`akj-photos`) sur son téléphone, hors de la copie de progression.

@@ -3,6 +3,7 @@
 //   https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf
 // Descriptions, avec nos mots, d'après : aikidoaus.com.au/library/aiki-ken-curriculum (ken), aradian.livejournal.com/25892.html (jo),
 //   budo-inochi.com/13-jo-kata-detailed-instructions (kata 13). Les vidéos ont été choisies sur leur titre et leur chaîne.
+// Saotome, Chiba et Kanai : sources dans « src » de chaque série.
 // Fiche : [id, nom, kanji, grade du syllabus, repère, vidéos [id, qui, 1 si elle ne se lit que sur YouTube], liste de variations ou d'étapes (facultatif)]
 D.W=[
 {k:'ks',a:'ken',s:1,h:'Les 7 suburi au ken',x:'Seul, au bokken',L:[
@@ -80,10 +81,60 @@ D.W=[
 ['jod','Jo dori','杖取り','1er dan','Prendre le jo à celui qui pique. Trois formes au 1er dan.',[['euvC_cUP13c',''],['nQ4A4eoAQq8','Avec jo nage']]],
 ['jon','Jo nage','杖投げ','2e dan','Il saisit ton jo, tu projettes. Trois formes au 2e dan.',[['nQ4A4eoAQq8','Avec jo dori']],['Shiho nage','Jodan barai : la pointe passe au-dessus de la tête','Kokyu nage','Hiza barai : derrière le genou','Nikyo','Kokyu nage, vers l’arrière','Kokyu nage, vers l’avant']],
 ['tan','Tanto dori','短刀取り','2e kyu','Prises au couteau.',[['ch_krYFukQU','Hitohiro Saito, tanto, ken et jo']]]]},
-{k:'so',a:'saotome',s:1,h:'Autre lignée : Saotome Sensei',x:'Mitsugi Saotome a ses propres séries. Elles ne comptent pas dans ta progression',L:[
-['so1','Kumitachi 1 à 5','組太刀','','Série Saotome.',[['B3emLgbJ800','',1]]],
-['so2','Kumitachi 6 à 12','組太刀','','Série Saotome.',[['9Sj_r08hG80','']]],
-['so3','6 kumijo','組杖','','Série Saotome.',[['zszKzZVrZzg','']]],
-['so4','Deux sabres','二刀','','Série Saotome.',[['IkW9hBZmuLY','']]]]}];
+// Autres lignées (o = professeur) : suivies fiche par fiche, mais hors du mokuroku, du Refresh et de la séance. Vidéo « id&t=51 » = départ à 51 s.
+{k:'sa',o:'Saotome',a:'ken',s:1,h:'Les 7 suburi de Saotome',x:'Seul, au bokken. Une seule longue vidéo montre toute la série, elle ne démarre pas à chaque suburi.',src:['Redlands Aikikai, d’après la vidéo The Sword of Aikido','https://aikidoredlands.org/download/notes-on-weapons-striking-techniques.pdf'],L:[
+['sa1','1er suburi','一の素振り','','Shomen depuis seigan, le ken à demi levé, arrêt en garde basse.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa2','2e suburi','二の素振り','','Coupe depuis hasso haut, puis depuis gyaku hasso, l’autre côté.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa3','3e suburi','三の素振り','','Coupes hasso sans arrêt, à gauche et à droite.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa4','4e suburi','四の素振り','','Pars sur un shomen, puis enchaîne protection et yokomen, un côté après l’autre.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa5','5e suburi','五の素振り','','Depuis hasso bas : tsuki, puis shomen en reculant d’un pas.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa6','6e suburi','六の素振り','','De hasso bas, monte par jodan et descends en coupant vers la gauche.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sa7','7e suburi','七の素振り','','Coupe hasso, retourne la lame et remonte par le même chemin.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]]]},
+{k:'sb',o:'Saotome',a:'ken',s:0,h:'Les 7 awase de Saotome',x:'À deux. En décalé d’abord, puis dans le même temps.',src:['Redlands Aikikai, d’après la vidéo The Sword of Aikido','https://aikidoredlands.org/download/notes-on-weapons-striking-techniques.pdf'],L:[
+['sb1','1er awase','一の合わせ','','Shomen avec ton partenaire : d’abord en décalé, puis ensemble.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb2','2e awase','二の合わせ','','Tu coupes hasso puis gyaku hasso, en continu. Il fait shomen.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb3','3e awase','三の合わせ','','Coupes en boucle, quatre au total, deux de chaque côté. Il fait shomen.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb4','4e awase','四の合わせ','','Tsuki puis recul, tous les deux.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb5','5e awase','五の合わせ','','Seigan contre seigan. Dévie, coupe kote et recule.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb6','6e awase','六の合わせ','','Yokomen, d’abord en décalé, puis ensemble.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]],
+['sb7','7e awase','七の合わせ','','Grandes coupes circulaires au-dessus de la tête, trois ou quatre de chaque côté. Il fait shomen.',[['sp4L6dCn-mQ','The Sword of Aikido, toutes les séries (48 min)']]]]},
+{k:'so',o:'Saotome',a:'mix',s:0,h:'Kumitachi, kumijo et deux sabres',x:'À deux, une fois les suburi et les awase en place.',L:[
+['so1','Kumitachi 1 à 5','組太刀','','Cinq formes à deux. Commence par la première, détaillée dans la deuxième vidéo.',[['B3emLgbJ800','',1],['TEfXs21FiGw','Le 1er kumitachi en détail, George Ledyard']]],
+['so2','Kumitachi 6 à 12','組太刀','','Les sept suivantes, plus avancées.',[['9Sj_r08hG80','George Ledyard']]],
+['so3','6 kumijo','組杖','','Six formes à deux au jo.',[['zszKzZVrZzg','']]],
+['so4','Deux sabres','二刀','','Un ken dans chaque main.',[['IkW9hBZmuLY','George Ledyard']]]]},
+{k:'cs',o:'Chiba',a:'ken',s:1,h:'Les 8 suburi de Chiba',x:'Même trame à chaque fois : coupe croisée, pas et tsuki, pivot et shomen, puis l’autre côté. Seul le déplacement change. Les 1, 2, 3, 4 et 7 vont devant et derrière, les 5, 6 et 8 sur les côtés.',src:['Open Sky et Protective Arts, école de Chiba Sensei','https://protective-arts.com/2021/04/07/class-notes-march-29-2021'],L:[
+['cs1','1er suburi','一の素振り','','En reculant. Il est trop près : tu crées la distance.',[['XqmjAp7mM7o','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs2','2e suburi','二の素振り','','Le même, en avançant. Il est loin : tu fermes la distance.',[['H-QMXORRbos','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs3','3e suburi','三の素振り','','Tenkan vers l’arrière. Tu y retrouves shiho nage.',[['vfaIKNS95B4','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs4','4e suburi','四の素振り','','Avance, puis tenkan. Le pendant du troisième, encore shiho nage.',[['D1JHIYlfDQA','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs5','5e suburi','五の素振り','','Avance sur la droite : l’adversaire est sur ton flanc.',[['1dbBu8LseHg','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs6','6e suburi','六の素振り','','Vers la droite et l’arrière : même idée, autre distance.',[['8ou7SV3hEac','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs7','7e suburi','七の素振り','','Pivot : l’adversaire est juste derrière toi.',[['O2EfZ6qQzSU','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]],
+['cs8','8e suburi','八の素振り','','Irimi puis tenkan, sur la ligne intérieure.',[['FNZprcKiP10','Chiba Sensei'],['VKAQ_VWEtWc&t=17','Les 8 debout, puis à genoux']]]]},
+{k:'cj',o:'Chiba',a:'jo',s:1,h:'Les 36 bases au jo de Chiba',x:'Trois familles de douze, rangées selon l’attaque reçue.',src:['Aikido Strasbourg, école de Chiba Sensei','https://aikido-strasbourg.com/jobokken.htm'],L:[
+['cj1','12 bases sur kesa','袈裟','','Douze réponses à une coupe en diagonale.',[['8l3rjYw5S7M','Union City Aikido'],['PVHcAZ0nRrE','Expliquées par Julian Frost']],['Kesa uchi 1','Kesa uchi 2','Maki otoshi 1 et 2','Kaete uchi otoshi','Junte uchi otoshi','Kaeshi uchi otoshi 2','Kaiten uchi otoshi 1','Kaiten uchi otoshi 2','Otoshi tsuki 1','Otoshi tsuki 2','Otoshi tsuki 3','Otoshi tsuki 4']],
+['cj2','12 bases sur tsuki','突き','','Douze réponses à une pique.',[['JvQK2ZYUX-w','Union City Aikido']],['Choku tsuki','Kaeshi tsuki','Harai tsuki','Maki otoshi 1 et 2','Kaeshi uchi otoshi 1','Kaeshi uchi otoshi 2','Maki uchi otoshi 1 et 2','Kesa uchi 1, 2 et 3','Otoshi tsuki 1','Otoshi tsuki 2','Kaiten uchi otoshi 1 et 2','Katate uchi']],
+['cj3','12 bases sur shomen','正面','','Douze réponses à une frappe de face.',[['zFxkgzEnN1U','Union City Aikido']],['Nagashi uchi','Harai uchi otoshi','Kaeshi tsuki 1, 2 et 3','Maki otoshi 1','Maki otoshi 2','Jumonji suri otoshi 1','Jumonji suri otoshi 2','Otoshi tsuki 1','Otoshi tsuki 2','Otoshi tsuki 3','Kaiten uchi otoshi 1 et 2','Kesa uchi 1, 2 et 3']]]},
+{k:'ck',o:'Chiba',a:'mix',s:0,h:'Le travail à deux de Chiba',x:'Les sansho sont trois longs enchaînements : deux au jo, le troisième jo contre ken.',src:['Aikido Strasbourg, école de Chiba Sensei','https://aikido-strasbourg.com/jobokken.htm'],L:[
+['ck1','Kiri otoshi','切り落とし','','Prendre le centre en coupant dans sa coupe, à trois hauteurs : jodan, chudan, gedan.',[['qBl0hRG7Uwc','Chiba Sensei, exercice'],['rDY2aOpu4tQ','Pas à pas']]],
+['ck2','Kumitachi','組太刀','','Tu connais la version Saito. Compare la distance et le rythme.',[['PwxBlFu-pbo','Chiba Sensei'],['EBDR8WB69Z4','Chiba Sensei, ni no tachi']]],
+['ck3','Sansho 1','三勝','','Le premier long enchaînement, jo contre jo.',[['II99lo-9Gcs','Chiba Sensei et Ismail Hasan, 1993'],['S7REKZSzrLw','Pas à pas']]],
+['ck4','Sansho 2','三勝','','Le deuxième, jo contre jo.',[['8P9oPhdDRA0','Pas à pas'],['1pLOg7kFbIo','Les trois sansho']]],
+['ck5','Sansho 3','三勝','','Le troisième : le jo affronte le ken.',[['5W5EHWieAoY','Pas à pas'],['1pLOg7kFbIo','Les trois sansho']]]]},
+{k:'ns',o:'Kanai',a:'ken',s:1,h:'Les 8 suburi de Kanai',x:'Seul, au bokken. La vidéo de référence les découpe en neuf parties, avec un départ direct pour chacune.',src:['Aikido Unlimited, conseils sur les suburi de Kanai Sensei','https://www.youtube.com/watch?v=rAigcB2OAdQ'],L:[
+['ns1','Shintai','素振り','','Le premier de la série. Serre les deux mains l’une vers l’autre et coupe en avant, pas toujours sur le même point.',[['Ub9o7P7laWg&t=13','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns2','Shiho','四方','','Quatre directions. Entre deux coupes, garde le ken près du corps et ramène-le derrière toi.',[['Ub9o7P7laWg&t=51','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns3','Zengo','前後','','Devant et derrière. Même consigne au demi-tour : ken près du corps, puis derrière, puis coupe.',[['Ub9o7P7laWg&t=94','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns4','Irimi','入身','','Entre en te protégeant, sans que le ken te cache la vue. Pieds en triangle.',[['Ub9o7P7laWg&t=123','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns5','Shiho omote','四方表','','Bloque un yokomen sur ta droite, tranchant vers le plafond. Dévie jusqu’en bas et réponds en tsuki.',[['Ub9o7P7laWg&t=152','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns6','Shiho ura','四方裏','','Le jeu de jambes prépare une coupe puissante qui remonte, gyaku kesa.',[['Ub9o7P7laWg&t=188','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns7','Kaiten yo omote','回転陽表','','La première coupe vise le cou, tranchant vers le sol, un peu incliné. Le ken passe ensuite juste au-dessus de ta tête.',[['Ub9o7P7laWg&t=220','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns8','Kaiten yo ura','回転陽裏','','La même idée côté ura. Cherche le passage au-dessus de la tête, d’une épaule à l’autre.',[['Ub9o7P7laWg&t=274','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]],
+['ns9','Kaiten in','回転陰','','Le dernier de la série. Quand tu écartes son ken, ta pointe reste dirigée vers lui.',[['Ub9o7P7laWg&t=321','Aikido Unlimited'],['rAigcB2OAdQ','Conseils de détail']]]]},
+{k:'nk',o:'Kanai',a:'ken',s:0,h:'Le travail à deux de Kanai',x:'Sept kumitachi, et des réponses courtes à travailler comme des awase.',L:[
+['nk1','Suriage men','擦り上げ面','','Ton ken glisse en montant le long du sien, puis tu coupes à la tête.',[['TAyGCEv0vh0','Kanai Sensei'],['CALBSRv-juc','Kanai Sensei explique']]],
+['nk2','Suriage do','擦り上げ胴','','Même glissé vers le haut, mais tu coupes au flanc.',[['-TCoaiJEmN0','Kanai Sensei']]],
+['nk3','Kumitachi 1 à 7','組太刀','','Sept formes à deux, montrées à la suite.',[['KWHEFrOpPEc','Kanai Sensei'],['EJOpoNbl5w8','Kanai Sensei, le détail']]]]}];
 // Les quatre qualités : lecture donnée par le dojo. Les repères « r » sont ceux de l'appli, à caler avec le sensei.
 D.Q=[['Technique','La forme est juste, du début à la fin, sans vidéo.'],['Puissance','La force vient du sol et des hanches. L’arrêt est net.'],['Vitesse','Plus vite, sans perdre la garde ni la distance.'],['Combinaison','Puissant et rapide, enchaîné sans coupure.']];

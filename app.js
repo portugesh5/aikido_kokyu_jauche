@@ -45,7 +45,7 @@ const accueil=()=>{const s=stats(),w=PL.wst(),pct=s.pct,n=s.a.length,bg=DEC.filt
  const nv=Math.min(2,n-s.v),rp=Math.min(5,recallDeck().length),R=PL.refresh().length,q=semaines(),mok=PL.ORD[w.k-1],C=(im,t,h,sub,p,btn)=>`<div class="hc"><span class="hi">${im}</span><div><small>${t}</small><b class="d">${h}</b><span class="bar"><i style="width:${p}%"></i></span><span>${sub}</span>${btn}</div></div>`;
  $('deux').innerHTML=C(fig(tgt()[0]||T[0]),'Mains nues',`<span id="hT">${G[g()]}</span>`,`Prêt à ${pct}\u00a0%${q?`, ${q}`:''}`,pct,nv||rp?`<button class="btn" data-deck="day">Séance<small>${[nv&&`${nv} vidéo${nv>1?'s':''}`,rp&&`${rp} rappel${rp>1?'s':''}`].filter(Boolean).join(', ')}</small></button>`:'<button class="btn" data-deck="new">Revoir<small>tout est frais</small></button>')
  +C(PL.art({a:'mix'}),'Armes',`${mok} mokuroku`,`${w.n} sur ${w.all} formes`,w.pct,R?`<button class="btn" data-rf>Refresh<small>${R} forme${R>1?'s':''}</small></button>`:'<button class="btn" data-ws>Pratique<small>3 formes</small></button>');
- $('jj').innerHTML=PL.jcard();
+ $('jj').innerHTML=PL.jcard();$('cal').innerHTML=PL.agcard();
  const L=st.me['x-log']?.d||{},now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7);
  $('wk').innerHTML=[...'LMMJVSD'].map((c,i)=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),k=key(d);return`<div><i class="${L[k]?'on':''} ${k===key()?'now':''}">${L[k]||''}</i>${c}</div>`}).join('');
  $('hi').innerHTML=PL.icard(PL.idea());const X=todo();$('sdo').hidden=!X.length;$('dojo').innerHTML=X.slice(0,5).map(t=>row(t,1)).join('')+(X.length>5?`<p class="mut" style="margin-top:10px">Et ${X.length-5} autres. Coche-les après le cours.</p>`:'')};

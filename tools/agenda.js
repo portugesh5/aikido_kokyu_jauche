@@ -1,0 +1,27 @@
+// node tools/agenda.js [club.ics afa.ics] : lit les agendas publics du club et de la fédération, écrit agenda.json.
+// Lancé chaque jour par .github/workflows/agenda.yml. Dépôt public : seuls les titres reconnus par TRI sont gardés, sans nom de professeur du club.
+// L'agenda « Autres » du site n'est PAS lu : il contient des rendez-vous privés.
+const fs=require('fs'),path=require('path'),OUT=path.join(__dirname,'..','agenda.json'),TZ='Europe/Brussels',DAY=864e5;
+const G=id=>`https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`,SRC=[G('aikidojauche@gmail.com'),G('u0g3ei234jd54ouo15v6f264vksf97ni@import.calendar.google.com')];
+const p2=n=>String(n).padStart(2,'0'),F=new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+// Toutes les dates deviennent « AAAA-MM-JJTHH:MM » à l'heure belge.
+const loc=v=>{const m=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z?))?$/.exec(v||'');if(!m)return'';if(!m[4])return`${m[1]}-${m[2]}-${m[3]}`;return m[6]?F.format(new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]))).replace(' ','T'):`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`};
+const num=d=>Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8,10)),iso=n=>new Date(n).toISOString().slice(0,10),WD=['SU','MO','TU','WE','TH','FR','SA'];
+const lire=t=>{if(!t.includes('BEGIN:VCALENDAR')||!t.includes('END:VCALENDAR'))throw Error('agenda illisible');
+ return t.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1).map(b=>{const e={x:[]};for(const l of b.split('END:VEVENT')[0].split(/\r?\n/)){const m=/^([A-Z-]+)(?:;[^:]*)?:(.*)$/.exec(l);if(!m)continue;const v=m[2].trim();if(m[1]==='EXDATE')e.x.push(...v.split(',').map(loc));else e[m[1]]=v.replace(/\\n/gi,' ').replace(/\\(.)/g,'$1')}return{...e,d:loc(e.DTSTART),e:loc(e.DTEND),rid:loc(e['RECURRENCE-ID'])}})};
+// Répétitions utilisées par Google Agenda : jour, semaine, mois (2e jeudi, dernier dimanche, jour du mois), année.
+const dates=(e,fin)=>{if(!e.RRULE)return[e.d];const r=Object.fromEntries(e.RRULE.split(';').map(x=>x.split('='))),i=+r.INTERVAL||1,s=num(e.d),D=new Date(s),h=e.d.slice(10),u=r.UNTIL?loc(r.UNTIL):'9999',by=r.BYDAY?.split(','),L=[];if(!['DAILY','WEEKLY','MONTHLY','YEARLY'].includes(r.FREQ))throw Error('répétition inconnue '+r.FREQ);
+ const lun=n=>n-((new Date(n).getUTCDay()+6)%7)*DAY;
+ for(let n=s;n<=fin;n+=DAY){const d=new Date(n),w=WD[d.getUTCDay()],k=iso(n)+h;if(k>u&&!(u.length===10&&iso(n)<=u))break;const j=d.getUTCDate(),mois=(d.getUTCFullYear()-D.getUTCFullYear())*12+d.getUTCMonth()-D.getUTCMonth(),der=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  const ok=r.FREQ==='DAILY'?(n-s)/DAY%i===0&&(!by||by.includes(w)):r.FREQ==='WEEKLY'?(lun(n)-lun(s))/DAY/7%i===0&&(by||[WD[D.getUTCDay()]]).includes(w):r.FREQ==='MONTHLY'?mois%i===0&&(by?by.some(b=>{const m=/^(-?\d)?(..)$/.exec(b);return m&&m[2]===w&&(!m[1]||(m[1]>0?Math.ceil(j/7)===+m[1]:Math.ceil((der-j+1)/7)===-m[1]))}):r.BYMONTHDAY?r.BYMONTHDAY.split(',').some(x=>+x===j||+x===j-der-1):j===D.getUTCDate()):mois%(12*i)===0&&j===D.getUTCDate();
+  if(ok){L.push(k);if(r.COUNT&&L.length>=+r.COUNT)break}}return L};
+const etaler=(E,fin)=>{const R=new Set(E.filter(e=>e.rid).map(e=>e.UID+e.rid));return E.flatMap(e=>(e.rid?[e.d]:dates(e,fin)).filter(d=>e.rid||!e.x.includes(d)&&!R.has(e.UID+d)).map(d=>({...e,d,e:d.length>10&&e.e?iso(num(d)+num(e.e)-num(e.d))+e.e.slice(10):e.e}))).filter(e=>e.STATUS!=='CANCELLED'&&e.d)};
+const TRI=[[/^entrainement enfants/i,'e','Cours enfants'],[/^entrainement/i,'c','Cours adultes'],[/stage|kagami|examen|interclub|embukai/i,'s'],[/repas|spaghetti|photo|fin de saison/i,'v']];
+const faire=(club,afa,now)=>{const auj=F.format(now).slice(0,10),n0=num(auj),L=[];
+ for(const e of etaler(lire(club),n0+365*DAY)){const t=(e.SUMMARY||'').trim(),r=TRI.find(x=>x[0].test(t));if(!r||e.d.slice(0,10)<auj)continue;const c=r[1]==='c'||r[1]==='e';if(c&&num(e.d)>n0+56*DAY)continue;L.push({k:r[1],d:e.d,h:e.e.slice(11),t:r[2]||t})}
+ const S={};for(const e of etaler(lire(afa),n0+365*DAY).sort((a,b)=>a.d<b.d?-1:1)){const t=(e.SUMMARY||'').trim().replace(/^A déterminer/i,'Stage à préciser').replace(/^Examen fédéraux/,'Examens fédéraux');if(!t)continue;const u=/^https:\/\/afamanager\.aikido\.be\/[\w/-]+$/.test(e.URL||'')?e.URL:'',v=(e.LOCATION||'').split(',').pop().trim().replace(/^[A-ZÀ-Ý]{4,}$/,x=>x[0]+x.slice(1).toLowerCase()),k=u+t,x=S[k],f=(e.e||e.d).slice(0,10);
+  if(x&&num(e.d)-num(x.f)<=2*DAY){if(f>x.f)x.f=f}else{const y=S[k]={k:/junior|enfant/i.test(t)?'j':'s',d:e.d,f,t};if(v&&!/^\d/.test(v)&&!t.toLowerCase().includes(v.toLowerCase()))y.v=v;if(u)y.u=u;L.push(y)}}
+ return L.filter(x=>(x.f||x.d.slice(0,10))>=auj).map(x=>{if(x.f===x.d.slice(0,10))delete x.f;return x}).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)};
+module.exports={faire,lire,dates};
+if(require.main===module)(async()=>{const A=process.argv.slice(2),T=A.length===2?A.map(f=>fs.readFileSync(f,'utf8')):await Promise.all(SRC.map(async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(`${r.status} ${u}`);return r.text()}));
+ const now=new Date(),L=faire(...T,now);if(!L.length)throw Error('aucun événement');fs.writeFileSync(OUT,`{"maj":"${F.format(now).slice(0,10)}","l":[\n${L.map(x=>JSON.stringify(x)).join(',\n')}\n]}\n`);console.log(L.length,'événements')})().catch(e=>{console.error(e.message);process.exit(1)});

@@ -1,8 +1,8 @@
 // Code : réseau d'abord, cache en secours. Images et polices : cache d'abord, rafraîchies en arrière-plan.
 // L'appli s'ouvre donc sans connexion (hors vidéos), même au dojo.
 // Adresse github.io partagée avec d'autres applis : ne toucher qu'aux caches « akj- ».
-const C='akj-7',IMG='akj-img-1';
-const APP=['./','data.js','livres.js','lecteur.js','fig.js','armes.js','voie.js','jour.js','retour.js','plus.js','app.js','manifest.json','agenda.json'];
+const C='akj-8',IMG='akj-img-1';
+const APP=['./','data.js','livres.js','lecteur.js','fig.js','armes.js','voie.js','hara.js','jour.js','retour.js','plus.js','app.js','manifest.json','agenda.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(APP.map(u=>c.add(new Request(u,{cache:'no-cache'})).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('akj-')&&x!==C&&x!==IMG).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const put=(n,q,r)=>{if(r.ok||r.type==='opaque'){const k=r.clone();return caches.open(n).then(c=>c.put(q,k)).catch(()=>{})}};
